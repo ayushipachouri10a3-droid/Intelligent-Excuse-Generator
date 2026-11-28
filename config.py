@@ -15,6 +15,9 @@ class Config:
     # Use clean posix path for SQLite URL
     db_env = os.getenv("DATABASE_URL")
     if db_env and not db_env.startswith("sqlite:///instance"):
+        # Fix Render legacy postgres:// schema prefix for SQLAlchemy 2.0+
+        if db_env.startswith("postgres://"):
+            db_env = db_env.replace("postgres://", "postgresql://", 1)
         SQLALCHEMY_DATABASE_URI = db_env
     else:
         db_path = (INSTANCE_DIR / "excuseiq.db").as_posix()
