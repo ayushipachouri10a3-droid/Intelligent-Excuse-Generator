@@ -20,3 +20,16 @@ instance/*.db
 # Testing & logs
 .pytest_cache/
 *.log
+
+# Windows shortcuts & OS temporary files
+*.lnk
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor & IDE temporary files
+.idea/
+*.swp
+*.swo
+*~
