@@ -1,0 +1,350 @@
+{% extends "base.html" %}
+
+{% block title %}ExcuseIQ Studio — Intelligent Excuse Generator{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+  <!-- Studio Header -->
+  <div class="studio-header">
+    <div class="studio-title-box">
+      <div class="studio-eyebrow">
+        <span class="live-pulse"></span>
+        <span>THE RESPONSE STUDIO</span>
+      </div>
+      <h1 class="studio-heading">Think Fast. Explain Smart.</h1>
+      <p class="studio-desc">Configure your context, select your tone, and generate tailored, natural explanations instantly.</p>
+    </div>
+
+    <div class="studio-quick-stats">
+      <div class="engine-badge" id="engineStatusBadge">
+        <i class="fa-solid fa-microchip"></i>
+        <span>Offline Engine Ready</span>
+      </div>
+      <button class="btn btn-outline btn-sm" id="privacyModeBtn" title="Privacy Mode: Clear all generation history">
+        <i class="fa-solid fa-user-shield"></i>
+        <span>Privacy Mode</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Studio Two-Column Grid -->
+  <div class="studio-grid">
+    <!-- Left Column: Input Control Panel -->
+    <div class="panel studio-panel">
+      <!-- Section 1: Situation -->
+      <div class="form-group">
+        <div class="field-label-row">
+          <label for="situationSelect" class="form-label">
+            <span class="step-num">01</span> Select Situation
+          </label>
+          <span class="label-hint">12 Categories</span>
+        </div>
+        <div class="custom-select-wrapper">
+          <select id="situationSelect" class="form-select">
+            <option value="College / University">🎓 College / University</option>
+            <option value="School">🎒 School</option>
+            <option value="Office / Workplace" selected>💼 Office / Workplace</option>
+            <option value="Late Arrival">⏰ Late Arrival</option>
+            <option value="Assignment Submission">📄 Assignment Submission</option>
+            <option value="Meeting">👥 Meeting</option>
+            <option value="Family Function">🎉 Family Function</option>
+            <option value="Social Gathering">☕ Social Gathering</option>
+            <option value="Missing an Event">🎟️ Missing an Event</option>
+            <option value="Personal Commitments">🔒 Personal Commitments</option>
+            <option value="Travel Problems">🚆 Travel Problems</option>
+            <option value="Other">✨ Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Smart Suggestions Chips -->
+      <div class="form-group suggestions-group">
+        <div class="suggestions-header">
+          <span class="suggestions-label"><i class="fa-solid fa-lightbulb text-warning"></i> Smart Suggestions:</span>
+          <span class="suggestions-hint">Click to autofill</span>
+        </div>
+        <div id="smartSuggestionsContainer" class="suggestions-pills">
+          <!-- Dynamically populated or rendered from server -->
+          {% for suggestion in suggestions %}
+            <button type="button" class="suggestion-chip" onclick="applySuggestion('{{ suggestion | e }}')">
+              {{ suggestion }}
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Section 2: Context Description -->
+      <div class="form-group">
+        <div class="field-label-row">
+          <label for="contextInput" class="form-label">
+            <span class="step-num">02</span> Describe Your Situation
+          </label>
+          <button type="button" class="btn-text-action" id="clearContextBtn" title="Clear Text">
+            <i class="fa-solid fa-eraser"></i> Clear
+          </button>
+        </div>
+        <div class="textarea-wrapper">
+          <textarea id="contextInput" rows="4" maxlength="2000" placeholder="Explain what genuinely happened or is happening. E.g., 'My WiFi crashed right before the morning sync and my laptop took 20 minutes to reboot...'"></textarea>
+          <div class="textarea-footer">
+            <span class="context-tip"><i class="fa-solid fa-circle-info"></i> Specific details create more believable responses.</span>
+            <span id="charCount" class="char-count">0 / 2000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3 & 4: Tone and Language Row -->
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="toneSelect" class="form-label">
+            <span class="step-num">03</span> Select Tone
+          </label>
+          <select id="toneSelect" class="form-select">
+            <option value="Polite" selected>🤝 Polite & Humble</option>
+            <option value="Professional">💼 Professional & Direct</option>
+            <option value="Formal">📜 Highly Formal</option>
+            <option value="Casual">👟 Casual & Relaxed</option>
+            <option value="Friendly">😊 Warm & Friendly</option>
+            <option value="Humorous">😄 Lighthearted / Witty</option>
+            <option value="Creative">💡 Creative Narrative</option>
+            <option value="Convincing">🎯 Rock-Solid Convincing</option>
+            <option value="Short and Simple">⚡ Short and Simple</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="languageSelect" class="form-label">
+            <span class="step-num">04</span> Select Language
+          </label>
+          <select id="languageSelect" class="form-select">
+            <option value="English" selected>🌐 English</option>
+            <option value="Hindi">🇮🇳 Hindi (हिन्दी)</option>
+            <option value="Hinglish">💬 Hinglish (Conversational)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Section 5: Length & Output Format -->
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">
+            <span class="step-num">05</span> Select Length
+          </label>
+          <div class="segmented-control" id="lengthSelector">
+            <button type="button" class="segment-btn" data-val="Very Short">Tiny</button>
+            <button type="button" class="segment-btn" data-val="Short">Short</button>
+            <button type="button" class="segment-btn active" data-val="Medium">Medium</button>
+            <button type="button" class="segment-btn" data-val="Detailed">Detailed</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="formatSelect" class="form-label">
+            <span class="step-num">06</span> Output Format
+          </label>
+          <select id="formatSelect" class="form-select">
+            <option value="WhatsApp Message" selected>📱 WhatsApp Message</option>
+            <option value="Email">✉️ Email (With Subject & Sign-off)</option>
+            <option value="Formal Letter">📑 Formal Letter</option>
+            <option value="Face-to-Face Explanation">🗣️ Face-to-Face Dialogue</option>
+            <option value="Short Text Message">💬 Short Text Message (SMS)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Section 7: Excuse Strength Selector -->
+      <div class="form-group">
+        <div class="field-label-row">
+          <label class="form-label">
+            <span class="step-num">07</span> Excuse Strength Level
+          </label>
+          <span id="strengthLabel" class="strength-badge badge-balanced">Balanced Depth</span>
+        </div>
+        <div class="strength-selector-pills">
+          <button type="button" class="strength-pill" data-strength="Simple">
+            <i class="fa-solid fa-leaf"></i>
+            <span>Simple</span>
+            <small>Direct & basic</small>
+          </button>
+          <button type="button" class="strength-pill active" data-strength="Balanced">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>Balanced</span>
+            <small>Contextual + polite</small>
+          </button>
+          <button type="button" class="strength-pill" data-strength="Detailed">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Detailed</span>
+            <small>High accountability</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Action CTA Button -->
+      <button type="button" id="generateMainBtn" class="btn btn-primary btn-generate glow-btn">
+        <div class="btn-generate-content">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>GENERATE SMART EXCUSE</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+        <span class="kbd-hint">Ctrl + Enter</span>
+      </button>
+
+      <p class="panel-microcopy">
+        <i class="fa-solid fa-lock"></i> Context is processed securely and never shared with third parties.
+      </p>
+    </div>
+
+    <!-- Right Column: Result Display Section -->
+    <div class="panel studio-results-column">
+      <div class="results-header">
+        <div class="results-title-box">
+          <div class="studio-eyebrow">INTELLIGENT VARIATIONS</div>
+          <h2 class="results-title">Your Crafted Explanations</h2>
+        </div>
+        <div class="results-actions-top">
+          <span id="resultsStatus" class="status-indicator-badge">Awaiting Context</span>
+          <button id="regenerateAllBtn" class="btn btn-ghost btn-sm" style="display:none;" title="Regenerate all 3 options">
+            <i class="fa-solid fa-arrows-rotate"></i> Re-roll All
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="resultsEmpty" class="results-empty-state">
+        <div class="empty-state-art">
+          <div class="empty-icon-radar">
+            <i class="fa-solid fa-sparkles"></i>
+          </div>
+        </div>
+        <h3>Ready to find the right words.</h3>
+        <p>Fill out the situation details on the left, then click <strong>Generate Smart Excuse</strong> to receive 3 distinct, context-aware variations.</p>
+        <div class="empty-features-hint">
+          <span><i class="fa-solid fa-check"></i> 3 Refined Styles</span>
+          <span><i class="fa-solid fa-check"></i> Copy / TXT Export</span>
+          <span><i class="fa-solid fa-check"></i> Tone Transformer</span>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="resultsLoading" class="results-loading-state" style="display: none;">
+        <div class="loading-spinner-box">
+          <div class="spinner-ring"></div>
+          <i class="fa-solid fa-brain fa-fade"></i>
+        </div>
+        <h3>Analyzing Context & Crafting Tone...</h3>
+        <p>Evaluating keywords, structuring politeness markers, and tailoring 3 variations.</p>
+      </div>
+
+      <!-- Cards Container (Populated dynamically) -->
+      <div id="resultsContainer" class="results-cards-list" style="display: none;">
+        <!-- Card 1: Simple & Natural -->
+        <article class="result-card glass-panel" id="card-0">
+          <div class="result-card-header">
+            <div class="card-variation-info">
+              <span class="card-badge badge-natural"><i class="fa-solid fa-seedling"></i> Simple & Natural</span>
+              <span class="card-tone-tag" id="cardTone-0">Polite</span>
+            </div>
+            <div class="card-quick-actions">
+              <button class="icon-btn" onclick="transformCardTone(0)" title="Transform Tone"><i class="fa-solid fa-wand-magic"></i></button>
+              <button class="icon-btn" onclick="switchCardLang(0)" title="Change Language"><i class="fa-solid fa-language"></i></button>
+            </div>
+          </div>
+          <div class="result-card-body">
+            <div class="result-text-content" id="cardText-0"></div>
+          </div>
+          <div class="result-card-footer">
+            <div class="card-tools">
+              <button class="card-action-btn copy-btn" onclick="copyCardResponse(0)">
+                <i class="fa-regular fa-copy"></i> <span>Copy</span>
+              </button>
+              <button class="card-action-btn regenerate-btn" onclick="regenerateSingle(0)">
+                <i class="fa-solid fa-rotate-right"></i> <span>Regenerate</span>
+              </button>
+              <button class="card-action-btn fav-btn" onclick="saveCardFavorite(0)">
+                <i class="fa-regular fa-bookmark"></i> <span>Save</span>
+              </button>
+              <button class="card-action-btn download-btn" onclick="downloadCardText(0)">
+                <i class="fa-solid fa-arrow-down-to-bracket"></i> <span>Download</span>
+              </button>
+              <button class="card-action-btn share-btn" onclick="shareCardText(0)">
+                <i class="fa-solid fa-share-nodes"></i> <span>Share</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Professional & Polite -->
+        <article class="result-card glass-panel" id="card-1">
+          <div class="result-card-header">
+            <div class="card-variation-info">
+              <span class="card-badge badge-pro"><i class="fa-solid fa-briefcase"></i> Professional & Polite</span>
+              <span class="card-tone-tag" id="cardTone-1">Polite</span>
+            </div>
+            <div class="card-quick-actions">
+              <button class="icon-btn" onclick="transformCardTone(1)" title="Transform Tone"><i class="fa-solid fa-wand-magic"></i></button>
+              <button class="icon-btn" onclick="switchCardLang(1)" title="Change Language"><i class="fa-solid fa-language"></i></button>
+            </div>
+          </div>
+          <div class="result-card-body">
+            <div class="result-text-content" id="cardText-1"></div>
+          </div>
+          <div class="result-card-footer">
+            <div class="card-tools">
+              <button class="card-action-btn copy-btn" onclick="copyCardResponse(1)">
+                <i class="fa-regular fa-copy"></i> <span>Copy</span>
+              </button>
+              <button class="card-action-btn regenerate-btn" onclick="regenerateSingle(1)">
+                <i class="fa-solid fa-rotate-right"></i> <span>Regenerate</span>
+              </button>
+              <button class="card-action-btn fav-btn" onclick="saveCardFavorite(1)">
+                <i class="fa-regular fa-bookmark"></i> <span>Save</span>
+              </button>
+              <button class="card-action-btn download-btn" onclick="downloadCardText(1)">
+                <i class="fa-solid fa-arrow-down-to-bracket"></i> <span>Download</span>
+              </button>
+              <button class="card-action-btn share-btn" onclick="shareCardText(1)">
+                <i class="fa-solid fa-share-nodes"></i> <span>Share</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Creative & Friendly -->
+        <article class="result-card glass-panel" id="card-2">
+          <div class="result-card-header">
+            <div class="card-variation-info">
+              <span class="card-badge badge-creative"><i class="fa-solid fa-lightbulb"></i> Creative & Friendly</span>
+              <span class="card-tone-tag" id="cardTone-2">Polite</span>
+            </div>
+            <div class="card-quick-actions">
+              <button class="icon-btn" onclick="transformCardTone(2)" title="Transform Tone"><i class="fa-solid fa-wand-magic"></i></button>
+              <button class="icon-btn" onclick="switchCardLang(2)" title="Change Language"><i class="fa-solid fa-language"></i></button>
+            </div>
+          </div>
+          <div class="result-card-body">
+            <div class="result-text-content" id="cardText-2"></div>
+          </div>
+          <div class="result-card-footer">
+            <div class="card-tools">
+              <button class="card-action-btn copy-btn" onclick="copyCardResponse(2)">
+                <i class="fa-regular fa-copy"></i> <span>Copy</span>
+              </button>
+              <button class="card-action-btn regenerate-btn" onclick="regenerateSingle(2)">
+                <i class="fa-solid fa-rotate-right"></i> <span>Regenerate</span>
+              </button>
+              <button class="card-action-btn fav-btn" onclick="saveCardFavorite(2)">
+                <i class="fa-regular fa-bookmark"></i> <span>Save</span>
+              </button>
+              <button class="card-action-btn download-btn" onclick="downloadCardText(2)">
+                <i class="fa-solid fa-arrow-down-to-bracket"></i> <span>Download</span>
+              </button>
+              <button class="card-action-btn share-btn" onclick="shareCardText(2)">
+                <i class="fa-solid fa-share-nodes"></i> <span>Share</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

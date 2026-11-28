@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In — ExcuseIQ{% endblock %}
+
+{% block content %}
+<div class="auth-page-wrapper">
+  <div class="auth-card glass-panel">
+    <div class="auth-header">
+      <div class="logo-icon-box auth-logo-box">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </div>
+      <h2>Welcome Back</h2>
+      <p>Log in to access your saved favorites and generation history.</p>
+    </div>
+
+    <form id="loginForm" class="auth-form" onsubmit="handleLoginSubmit(event)">
+      <div class="form-group">
+        <label for="loginEmail" class="form-label">Email or Username</label>
+        <div class="input-with-icon">
+          <i class="fa-regular fa-envelope"></i>
+          <input type="text" id="loginEmail" required placeholder="name@example.com or username" class="form-input">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword" class="form-label">Password</label>
+        <div class="input-with-icon">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="loginPassword" required placeholder="••••••••" class="form-input">
+        </div>
+      </div>
+
+      <div id="authErrorMsg" class="auth-error-box" style="display: none;"></div>
+
+      <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block glow-btn">
+        <span>Sign In</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <div class="auth-footer-links">
+      <p>Don't have an account? <a href="/register">Create one free</a></p>
+      <div class="auth-guest-hint">
+        <span>Or continue without logging in:</span>
+        <a href="/dashboard" class="guest-link">Guest Mode Studio &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

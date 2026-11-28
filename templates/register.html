@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account — ExcuseIQ{% endblock %}
+
+{% block content %}
+<div class="auth-page-wrapper">
+  <div class="auth-card glass-panel">
+    <div class="auth-header">
+      <div class="logo-icon-box auth-logo-box">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </div>
+      <h2>Create Your Account</h2>
+      <p>Sync your generation history, save unlimited favorites, and unlock custom tones.</p>
+    </div>
+
+    <form id="registerForm" class="auth-form" onsubmit="handleRegisterSubmit(event)">
+      <div class="form-group">
+        <label for="regUsername" class="form-label">Username</label>
+        <div class="input-with-icon">
+          <i class="fa-regular fa-user"></i>
+          <input type="text" id="regUsername" required minlength="3" placeholder="Choose a username" class="form-input">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="regEmail" class="form-label">Email Address</label>
+        <div class="input-with-icon">
+          <i class="fa-regular fa-envelope"></i>
+          <input type="email" id="regEmail" required placeholder="name@example.com" class="form-input">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="regPassword" class="form-label">Password</label>
+        <div class="input-with-icon">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="regPassword" required minlength="6" placeholder="At least 6 characters" class="form-input">
+        </div>
+      </div>
+
+      <div id="authErrorMsg" class="auth-error-box" style="display: none;"></div>
+
+      <button type="submit" id="regSubmitBtn" class="btn btn-primary btn-block glow-btn">
+        <span>Create Account</span>
+        <i class="fa-solid fa-sparkles"></i>
+      </button>
+    </form>
+
+    <div class="auth-footer-links">
+      <p>Already have an account? <a href="/login">Sign in</a></p>
+      <div class="auth-guest-hint">
+        <a href="/dashboard" class="guest-link">Skip for now &rarr; Go to Studio</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

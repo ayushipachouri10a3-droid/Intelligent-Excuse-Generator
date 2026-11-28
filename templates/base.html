@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ExcuseIQ — Think Fast. Explain Smart.{% endblock %}</title>
+  <meta name="description" content="Intelligent, context-aware excuse generator and communication copilot. Crafted for office, college, social, and personal situations.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="dark-theme">
+  <!-- Glowing Background Orbs -->
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <div class="navbar-container">
+      <a href="/" class="brand-logo">
+        <div class="logo-icon-box">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <span class="logo-text">Excuse<span class="logo-accent">IQ</span></span>
+        <span class="version-tag">PRO</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+        <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">
+          <i class="fa-solid fa-sliders"></i> Studio
+        </a>
+        <a href="/#features" class="nav-item">
+          <i class="fa-solid fa-bolt"></i> Features
+        </a>
+        <a href="/#how-it-works" class="nav-item">
+          <i class="fa-solid fa-compass"></i> How It Works
+        </a>
+        <a href="/history" class="nav-item {% if request.path == '/history' %}active{% endif %}">
+          <i class="fa-solid fa-clock-rotate-left"></i> History
+        </a>
+        <a href="/favorites" class="nav-item {% if request.path == '/favorites' %}active{% endif %}">
+          <i class="fa-solid fa-bookmark"></i> Favorites
+        </a>
+      </nav>
+
+      <div class="nav-right">
+        {% if current_user.is_authenticated %}
+          <div class="user-pill">
+            <div class="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <span class="user-name">{{ current_user.username }}</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn" title="Log Out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        {% else %}
+          <a href="/login" class="btn btn-ghost btn-sm">Log In</a>
+          <a href="/register" class="btn btn-primary btn-sm glow-btn">
+            <span>Get Started</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        {% endif %}
+      </div>
+
+      <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Block -->
+  <main class="page-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="brand-logo footer-logo">
+          <div class="logo-icon-box">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <span class="logo-text">Excuse<span class="logo-accent">IQ</span></span>
+        </div>
+        <p class="footer-tagline">"Think Fast. Explain Smart."</p>
+        <p class="footer-description">
+          The intelligent context-aware communication copilot that delivers natural, empathetic, and professional explanations for any unexpected situation.
+        </p>
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span>Engine Status: Online • Hybrid AI & Offline Mode</span>
+        </div>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Product</h4>
+        <a href="/dashboard">Excuse Studio</a>
+        <a href="/#features">Core Features</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/history">Generation History</a>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Intelligence</h4>
+        <a href="/dashboard?tone=Professional">Professional Tone</a>
+        <a href="/dashboard?lang=Hindi">Hindi Generation</a>
+        <a href="/dashboard?lang=Hinglish">Hinglish Generator</a>
+        <a href="/admin">Admin Analytics</a>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Privacy & Trust</h4>
+        <a href="/history">Privacy Mode (Clear Data)</a>
+        <a href="#privacy">Zero Data Selling</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="mailto:support@excuseiq.ai">Contact Support</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 ExcuseIQ. Built with Python 3.14, Flask, SQLite & AI Architecture. All rights reserved.</p>
+      <div class="footer-badges">
+        <span class="badge-tech"><i class="fa-brands fa-python"></i> Python 3.14</span>
+        <span class="badge-tech"><i class="fa-solid fa-database"></i> SQLite ORM</span>
+        <span class="badge-tech"><i class="fa-solid fa-shield-halved"></i> Privacy First</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Toast Notification System -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Global Tone Transformer Modal -->
+  <div id="toneModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-wand-magic"></i>
+          <h3>AI Tone Transformer</h3>
+        </div>
+        <button class="modal-close" onclick="closeToneModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-subtitle">Transform your generated response into any target voice:</p>
+        <div class="tone-picker-grid">
+          <button class="tone-chip" data-tone="Professional"><i class="fa-solid fa-briefcase"></i> Professional</button>
+          <button class="tone-chip" data-tone="Polite"><i class="fa-solid fa-handshake-angle"></i> Polite</button>
+          <button class="tone-chip" data-tone="Casual"><i class="fa-solid fa-comment-dots"></i> Casual</button>
+          <button class="tone-chip" data-tone="Friendly"><i class="fa-solid fa-face-smile"></i> Friendly</button>
+          <button class="tone-chip" data-tone="Formal"><i class="fa-solid fa-feather"></i> Formal</button>
+          <button class="tone-chip" data-tone="Humorous"><i class="fa-solid fa-masks-theater"></i> Humorous</button>
+          <button class="tone-chip" data-tone="Creative"><i class="fa-solid fa-lightbulb"></i> Creative</button>
+          <button class="tone-chip" data-tone="Convincing"><i class="fa-solid fa-bullseye"></i> Convincing</button>
+          <button class="tone-chip" data-tone="Short and Simple"><i class="fa-solid fa-bolt"></i> Short & Simple</button>
+        </div>
+        <div class="transform-preview-box">
+          <label>Original Preview:</label>
+          <div id="toneOriginalText" class="preview-text-box"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeToneModal()">Cancel</button>
+        <button class="btn btn-primary" id="applyToneTransformBtn">Transform Tone <i class="fa-solid fa-sparkles"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Language Switcher Modal -->
+  <div id="langModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-language"></i>
+          <h3>Language Converter</h3>
+        </div>
+        <button class="modal-close" onclick="closeLangModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-subtitle">Convert this excuse between languages instantly:</p>
+        <div class="lang-picker-grid">
+          <button class="lang-chip" data-lang="English"><i class="fa-solid fa-globe"></i> English</button>
+          <button class="lang-chip" data-lang="Hindi"><i class="fa-solid fa-om"></i> Hindi (हिन्दी)</button>
+          <button class="lang-chip" data-lang="Hinglish"><i class="fa-solid fa-comments"></i> Hinglish (Urban)</button>
+        </div>
+        <div class="transform-preview-box">
+          <label>Selected Text:</label>
+          <div id="langOriginalText" class="preview-text-box"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeLangModal()">Cancel</button>
+        <button class="btn btn-primary" id="applyLangConvertBtn">Convert Language <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Scripts -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

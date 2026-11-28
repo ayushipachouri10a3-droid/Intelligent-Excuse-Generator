@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Generation History — ExcuseIQ{% endblock %}
+
+{% block content %}
+<div class="content-view-wrapper">
+  <div class="view-header">
+    <div class="view-title-box">
+      <div class="studio-eyebrow">YOUR ACTIVITY LOG</div>
+      <h1 class="view-title">Generation History</h1>
+      <p class="view-desc">Review your past generated explanations, re-copy responses, or purge your records.</p>
+    </div>
+
+    <div class="view-header-actions">
+      <button class="btn btn-danger-outline btn-sm" id="clearAllHistoryBtn" onclick="confirmClearHistory()">
+        <i class="fa-solid fa-trash-can"></i>
+        <span>Clear All History (Privacy Mode)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Filter & Search Bar -->
+  <div class="filter-toolbar glass-panel">
+    <div class="search-input-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="historySearchInput" placeholder="Search through context or responses..." oninput="filterHistoryList()">
+    </div>
+
+    <div class="filter-selects">
+      <div class="filter-item">
+        <label>Situation:</label>
+        <select id="historyFilterSituation" onchange="loadHistoryData()">
+          <option value="All">All Situations</option>
+          <option value="College / University">College / University</option>
+          <option value="School">School</option>
+          <option value="Office / Workplace">Office / Workplace</option>
+          <option value="Late Arrival">Late Arrival</option>
+          <option value="Assignment Submission">Assignment Submission</option>
+          <option value="Meeting">Meeting</option>
+          <option value="Family Function">Family Function</option>
+          <option value="Social Gathering">Social Gathering</option>
+          <option value="Missing an Event">Missing an Event</option>
+          <option value="Personal Commitments">Personal Commitments</option>
+          <option value="Travel Problems">Travel Problems</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label>Tone:</label>
+        <select id="historyFilterTone" onchange="loadHistoryData()">
+          <option value="All">All Tones</option>
+          <option value="Professional">Professional</option>
+          <option value="Polite">Polite</option>
+          <option value="Casual">Casual</option>
+          <option value="Friendly">Friendly</option>
+          <option value="Formal">Formal</option>
+          <option value="Humorous">Humorous</option>
+          <option value="Creative">Creative</option>
+          <option value="Convincing">Convincing</option>
+          <option value="Short and Simple">Short and Simple</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Items List Container -->
+  <div id="historyListContainer" class="history-cards-container">
+    <div class="loading-spinner-box text-center py-5">
+      <div class="spinner-ring"></div>
+      <p class="mt-3">Loading your history...</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  loadHistoryData();
+});
+</script>
+{% endblock %}

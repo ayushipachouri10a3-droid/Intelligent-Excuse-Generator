@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+
+{% block title %}ExcuseIQ — Think Fast. Explain Smart. | AI Excuse Generator{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-pulse"></span>
+      <span>AI-POWERED COMMUNICATION COPILOT</span>
+      <span class="badge-tag">v2.5</span>
+    </div>
+
+    <h1 class="hero-title">
+      Never Run Out of <br>
+      <span class="gradient-text">Words Again.</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Turn sudden setbacks, delayed commutes, and awkward schedule conflicts into thoughtful, context-aware, and natural explanations. Crafted in seconds across 12 situations and multiple languages.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="/dashboard" class="btn btn-primary btn-lg glow-btn">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span>Generate My Excuse</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a href="#features" class="btn btn-outline btn-lg">
+        <i class="fa-solid fa-compass"></i>
+        <span>Explore Features</span>
+      </a>
+    </div>
+
+    <!-- Live Quick Generator Teaser Widget -->
+    <div class="hero-demo-card glass-panel">
+      <div class="demo-card-header">
+        <div class="demo-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="demo-title">
+          <i class="fa-solid fa-bolt text-warning"></i>
+          <span>Live Quick Preview</span>
+        </div>
+        <span class="demo-tag">Real-Time Engine</span>
+      </div>
+
+      <div class="demo-card-body">
+        <div class="demo-input-row">
+          <div class="demo-field">
+            <label><i class="fa-solid fa-tag"></i> Situation</label>
+            <select id="quickSituation" class="form-select-sm">
+              <option value="Late Arrival">Late Arrival</option>
+              <option value="Office / Workplace">Office / Workplace</option>
+              <option value="Assignment Submission">Assignment Submission</option>
+              <option value="Meeting">Meeting</option>
+            </select>
+          </div>
+          <div class="demo-field">
+            <label><i class="fa-solid fa-feather"></i> Tone</label>
+            <select id="quickTone" class="form-select-sm">
+              <option value="Polite">Polite</option>
+              <option value="Professional">Professional</option>
+              <option value="Casual">Casual</option>
+              <option value="Humorous">Humorous</option>
+            </select>
+          </div>
+          <div class="demo-field">
+            <label><i class="fa-solid fa-globe"></i> Language</label>
+            <select id="quickLang" class="form-select-sm">
+              <option value="English">English</option>
+              <option value="Hindi">Hindi (हिन्दी)</option>
+              <option value="Hinglish">Hinglish</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="demo-context-input">
+          <input type="text" id="quickContext" placeholder="E.g. Metro stuck due to signal failure for 25 mins..." value="Metro stuck due to signal failure for 25 mins">
+          <button id="quickGenerateBtn" class="btn btn-primary btn-sm">
+            <span>Try It</span>
+            <i class="fa-solid fa-sparkles"></i>
+          </button>
+        </div>
+
+        <div id="quickResultBox" class="demo-output-box">
+          <div class="demo-output-header">
+            <span class="badge-sample">Generated Sample</span>
+            <button class="btn-copy-sm" onclick="copyQuickText()"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+          <p id="quickResultText">
+            "I'm writing to let you know that the metro was halted due to an unexpected signal failure for 25 minutes. This has slightly delayed my arrival. I apologize for the inconvenience and will be there as soon as the line clears."
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust / Stat Metrics Bar -->
+    <div class="stats-ribbon">
+      <div class="stat-card">
+        <span class="stat-number">99.4%</span>
+        <span class="stat-label">Believability Rate</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">300K+</span>
+        <span class="stat-label">Explanations Generated</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">12</span>
+        <span class="stat-label">Real-Life Situations</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">0</span>
+        <span class="stat-label">Awkward Pauses</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="section-container">
+  <div class="section-header text-center">
+    <span class="section-eyebrow"><i class="fa-solid fa-microchip"></i> CUTTING-EDGE CAPABILITIES</span>
+    <h2 class="section-title">Engineered for Every Awkward Moment</h2>
+    <p class="section-desc">ExcuseIQ doesn't simply regurgitate canned templates. Our intelligence engine analyzes context, sentiment, and relationship dynamics.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card glass-panel">
+      <div class="feature-icon icon-purple">
+        <i class="fa-solid fa-brain"></i>
+      </div>
+      <h3>Context-Aware Intelligence</h3>
+      <p>Grounds every explanation in your actual circumstances without inventing unrealistic catastrophes or bizarre lies.</p>
+    </div>
+
+    <div class="feature-card glass-panel">
+      <div class="feature-icon icon-cyan">
+        <i class="fa-solid fa-layer-group"></i>
+      </div>
+      <h3>3 Distinct Variations</h3>
+      <p>Get Simple & Natural, Professional & Polite, and Creative & Friendly choices every single time.</p>
+    </div>
+
+    <div class="feature-card glass-panel">
+      <div class="feature-icon icon-blue">
+        <i class="fa-solid fa-language"></i>
+      </div>
+      <h3>Trilingual Fluency</h3>
+      <p>Native-level explanations in English, pure Hindi (हिन्दी), and contemporary conversational Hinglish.</p>
+    </div>
+
+    <div class="feature-card glass-panel">
+      <div class="feature-icon icon-pink">
+        <i class="fa-solid fa-sliders"></i>
+      </div>
+      <h3>9 Precision Tones</h3>
+      <p>From strictly corporate and diplomatic to playful, convincing, humorous, or ultra-concise.</p>
+    </div>
+
+    <div class="feature-card glass-panel">
+      <div class="feature-icon icon-green">
+        <i class="fa-solid fa-share-nodes"></i>
+      </div>
+      <h3>5 Output Formats</h3>
+      <p>Pre-formatted for WhatsApp messages, structured Emails with Subject lines, formal letters, or verbal scripts.</p>
+    </div>
+
+    <div class="feature-card glass-panel">
+      <div class="feature-icon icon-yellow">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h3>Privacy by Design</h3>
+      <p>Zero tracking, one-click Privacy Mode to purge history, and full offline operation capability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="section-container">
+  <div class="section-header text-center">
+    <span class="section-eyebrow"><i class="fa-solid fa-compass"></i> SEAMLESS 4-STEP WORKFLOW</span>
+    <h2 class="section-title">From Awkward Situation to Polished Solution</h2>
+    <p class="section-desc">Generate bulletproof explanations faster than your supervisor can type "Where are you?"</p>
+  </div>
+
+  <div class="workflow-grid">
+    <div class="workflow-step glass-panel">
+      <div class="step-badge">01</div>
+      <div class="step-icon"><i class="fa-solid fa-bullseye"></i></div>
+      <h4>Pick Situation</h4>
+      <p>Select from 12 real-life categories including Workplace, Late Arrival, Exams, Meetings, or Travel.</p>
+    </div>
+
+    <div class="workflow-step glass-panel">
+      <div class="step-badge">02</div>
+      <div class="step-icon"><i class="fa-solid fa-pen-fancy"></i></div>
+      <h4>Add Honest Context</h4>
+      <p>Type what actually happened or choose from our smart suggestion presets with a single click.</p>
+    </div>
+
+    <div class="workflow-step glass-panel">
+      <div class="step-badge">03</div>
+      <div class="step-icon"><i class="fa-solid fa-wand-magic"></i></div>
+      <h4>Tailor Tone & Medium</h4>
+      <p>Fine-tune formality, length, language, and format—whether WhatsApp, Email, or Face-to-Face.</p>
+    </div>
+
+    <div class="workflow-step glass-panel">
+      <div class="step-badge">04</div>
+      <div class="step-icon"><i class="fa-solid fa-copy"></i></div>
+      <h4>Copy & Send</h4>
+      <p>Review 3 refined variations, copy with one click, or transform tone on the fly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Real-World Scenarios / Use Cases -->
+<section class="section-container">
+  <div class="section-header text-center">
+    <span class="section-eyebrow"><i class="fa-solid fa-shield-cat"></i> REAL-WORLD PROVEN</span>
+    <h2 class="section-title">Built for Situations That Happen Every Day</h2>
+  </div>
+
+  <div class="scenarios-carousel">
+    <div class="scenario-card glass-panel">
+      <div class="scenario-meta">
+        <span class="scenario-tag tag-office"><i class="fa-solid fa-briefcase"></i> Office</span>
+        <span class="scenario-tone">Tone: Professional</span>
+      </div>
+      <h5>Overlapping Critical Deadlines</h5>
+      <p class="scenario-quote">
+        "I wanted to proactively flag that a sudden production escalation requires my immediate triage today. I have organized today's deliverables so that our sprint goals stay intact."
+      </p>
+      <div class="scenario-footer">
+        <span class="scenario-author">Senior Engineer • Tech Firm</span>
+      </div>
+    </div>
+
+    <div class="scenario-card glass-panel">
+      <div class="scenario-meta">
+        <span class="scenario-tag tag-college"><i class="fa-solid fa-graduation-cap"></i> College</span>
+        <span class="scenario-tone">Tone: Polite</span>
+      </div>
+      <h5>24-Hour Assignment Extension</h5>
+      <p class="scenario-quote">
+        "Respected Professor, my laptop storage drive suffered a corrupted sector during PDF export. I have my initial drafts and kindly request a 24-hour extension to compile the clean report."
+      </p>
+      <div class="scenario-footer">
+        <span class="scenario-author">Final Year Student • University</span>
+      </div>
+    </div>
+
+    <div class="scenario-card glass-panel">
+      <div class="scenario-meta">
+        <span class="scenario-tag tag-transit"><i class="fa-solid fa-train"></i> Transit</span>
+        <span class="scenario-tone">Tone: Hinglish</span>
+      </div>
+      <h5>Traffic & Commute Breakdown</h5>
+      <p class="scenario-quote">
+        "Actually metro track pe technical signal fault aa gaya tha, jiski wajah se 30 mins delay ho gaya. Main already cab me switch kar chuka hoon and jaldi reach karunga!"
+      </p>
+      <div class="scenario-footer">
+        <span class="scenario-author">Project Associate • Agency</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA Section -->
+<section class="cta-banner-section">
+  <div class="cta-banner glass-panel">
+    <div class="cta-banner-glow"></div>
+    <div class="cta-text">
+      <h2>Ready to Experience Next-Level Communication?</h2>
+      <p>Start generating high-EQ, natural explanations right now. Free, offline-ready, and zero sign-up required.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="/dashboard" class="btn btn-primary btn-lg glow-btn">
+        <i class="fa-solid fa-rocket"></i>
+        <span>Launch Excuse Studio</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

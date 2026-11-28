@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Analytics Dashboard — ExcuseIQ{% endblock %}
+
+{% block content %}
+<div class="content-view-wrapper">
+  <div class="view-header">
+    <div class="view-title-box">
+      <div class="studio-eyebrow"><i class="fa-solid fa-shield-halved"></i> SECURE ADMIN PORTAL</div>
+      <h1 class="view-title">Platform Analytics & Intelligence</h1>
+      <p class="view-desc">Monitor real-time system metrics, category distribution, user activity, and engine performance.</p>
+    </div>
+
+    <div class="view-header-actions">
+      <a href="/admin/logout" class="btn btn-outline btn-sm">
+        <i class="fa-solid fa-lock"></i>
+        <span>Lock Portal / Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Metric Stat Cards -->
+  <div class="admin-stats-grid">
+    <div class="admin-stat-card glass-panel">
+      <div class="admin-stat-icon icon-users">
+        <i class="fa-solid fa-users"></i>
+      </div>
+      <div class="admin-stat-info">
+        <span class="admin-stat-number">{{ stats.total_users }}</span>
+        <span class="admin-stat-title">Registered Users</span>
+      </div>
+    </div>
+
+    <div class="admin-stat-card glass-panel">
+      <div class="admin-stat-icon icon-gen">
+        <i class="fa-solid fa-bolt"></i>
+      </div>
+      <div class="admin-stat-info">
+        <span class="admin-stat-number">{{ stats.total_generations }}</span>
+        <span class="admin-stat-title">Total Generated Explanations</span>
+      </div>
+    </div>
+
+    <div class="admin-stat-card glass-panel">
+      <div class="admin-stat-icon icon-fav">
+        <i class="fa-solid fa-bookmark"></i>
+      </div>
+      <div class="admin-stat-info">
+        <span class="admin-stat-number">{{ stats.total_favorites }}</span>
+        <span class="admin-stat-title">Saved Favorites</span>
+      </div>
+    </div>
+
+    <div class="admin-stat-card glass-panel">
+      <div class="admin-stat-icon icon-server">
+        <i class="fa-solid fa-server"></i>
+      </div>
+      <div class="admin-stat-info">
+        <span class="admin-stat-number text-success">99.98%</span>
+        <span class="admin-stat-title">Engine Uptime</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics Two-Column Breakdown -->
+  <div class="admin-breakdown-grid">
+    <!-- Top Situations -->
+    <div class="panel glass-panel">
+      <div class="admin-panel-header">
+        <h3><i class="fa-solid fa-chart-pie text-cyan"></i> Most Popular Situations</h3>
+      </div>
+      <div class="distribution-list">
+        {% if stats.situation_counts %}
+          {% for sit, cnt in stats.situation_counts %}
+            <div class="dist-row">
+              <div class="dist-meta">
+                <span class="dist-name">{{ sit }}</span>
+                <span class="dist-count">{{ cnt }} generations</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill fill-cyan" style="width: {{ (cnt / (stats.total_generations or 1) * 100) | round }}%;"></div>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="text-muted py-3">No situation statistics recorded yet.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Top Tones -->
+    <div class="panel glass-panel">
+      <div class="admin-panel-header">
+        <h3><i class="fa-solid fa-sliders text-purple"></i> Most Selected Tones</h3>
+      </div>
+      <div class="distribution-list">
+        {% if stats.tone_counts %}
+          {% for tn, cnt in stats.tone_counts %}
+            <div class="dist-row">
+              <div class="dist-meta">
+                <span class="dist-name">{{ tn }}</span>
+                <span class="dist-count">{{ cnt }} times</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill fill-purple" style="width: {{ (cnt / (stats.total_generations or 1) * 100) | round }}%;"></div>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="text-muted py-3">No tone statistics recorded yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity Feed -->
+  <div class="panel glass-panel mt-4">
+    <div class="admin-panel-header">
+      <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity Log</h3>
+      <span class="text-muted">Last 15 requests</span>
+    </div>
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Situation</th>
+            <th>Tone</th>
+            <th>Language</th>
+            <th>Format</th>
+            <th>Engine</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if stats.recent_activity %}
+            {% for act in stats.recent_activity %}
+              <tr>
+                <td><code>#{{ act.id }}</code></td>
+                <td><span class="badge-tag">{{ act.situation }}</span></td>
+                <td>{{ act.tone }}</td>
+                <td>{{ act.language }}</td>
+                <td>{{ act.format_type }}</td>
+                <td><small class="text-cyan">{{ act.engine_used }}</small></td>
+                <td><small class="text-muted">{{ act.created_at.strftime("%Y-%m-%d %H:%M") if act.created_at else "" }}</small></td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="7" class="text-center text-muted py-4">No recent activity logged yet.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
